@@ -70,47 +70,71 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCalculator();
   }
 
-  // 3. Переключение вкладок в окне демонстрации и живое мобильное меню
+  // 3. Переключение вкладок в окне демонстрации (автопоказ по кругу + ручной выбор)
   const tabButtons = document.querySelectorAll('.tab-btn');
   const demoImage = document.getElementById('demoImage');
   const mobilePreview = document.getElementById('mobilePreview');
-  const phoneScreen = document.getElementById('phoneScreen');
   const phoneBurgerBtn = document.getElementById('phoneBurgerBtn');
-
-  let isPhoneMenuOpen = false;
+  const phoneFrame = document.getElementById('phoneFrame');
 
   const tabImages = {
     figma: 'images/preview-figma.png',
     desktop: 'images/preview-desktop.png'
   };
 
+  const modesOrder = ['figma', 'desktop', 'mobile'];
+  let currentModeIndex = 0;
+  let autoSwitchTimer = null;
+
+  function setDemoMode(mode) {
+    tabButtons.forEach(t => {
+      t.classList.toggle('tab-btn--active', t.getAttribute('data-tab') === mode);
+    });
+
+    if (mode === 'mobile') {
+      if (demoImage) demoImage.hidden = true;
+      if (mobilePreview) mobilePreview.hidden = false;
+    } else {
+      if (mobilePreview) mobilePreview.hidden = true;
+      if (demoImage) {
+        demoImage.hidden = false;
+        demoImage.src = tabImages[mode];
+      }
+    }
+  }
+
+  function stopAutoSwitch() {
+    if (autoSwitchTimer) {
+      clearInterval(autoSwitchTimer);
+      autoSwitchTimer = null;
+    }
+  }
+
+  // Запуск автопереключения вкладок каждые 4 секунды
+  if (tabButtons.length > 0) {
+    autoSwitchTimer = setInterval(() => {
+      currentModeIndex = (currentModeIndex + 1) % modesOrder.length;
+      setDemoMode(modesOrder[currentModeIndex]);
+    }, 4000);
+  }
+
+  // Ручное переключение по клику (останавливает автопоказ)
   tabButtons.forEach(tab => {
     tab.addEventListener('click', () => {
+      stopAutoSwitch();
       const mode = tab.getAttribute('data-tab');
-
-      tabButtons.forEach(t => t.classList.remove('tab-btn--active'));
-      tab.classList.add('tab-btn--active');
-
-      if (mode === 'mobile') {
-        if (demoImage) demoImage.hidden = true;
-        if (mobilePreview) mobilePreview.hidden = false;
-      } else {
-        if (mobilePreview) mobilePreview.hidden = true;
-        if (demoImage) {
-          demoImage.hidden = false;
-          demoImage.src = tabImages[mode];
-        }
-      }
+      currentModeIndex = modesOrder.indexOf(mode);
+      setDemoMode(mode);
     });
   });
 
-  const phoneFrame = document.getElementById('phoneFrame');
-
   if (phoneBurgerBtn && phoneFrame) {
     phoneBurgerBtn.addEventListener('click', () => {
+      stopAutoSwitch();
       phoneFrame.classList.toggle('is-menu-open');
     });
   }
+
 
 
 
