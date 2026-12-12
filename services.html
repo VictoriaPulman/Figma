@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуги — PULMAN.UI</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта (без кнопки "Обсудить проект" справа, так как кнопки есть в карточках) -->
+  <header class="header">
+    <div class="container header__inner header__inner--no-btn">
+      <a href="index.html" class="logo">PULMAN.UI</a>
+
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="nav__link">Главная</a>
+        <a href="services.html" class="nav__link nav__link--active">Услуги</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+        <a href="reviews.html" class="nav__link">Отзывы</a>
+        <button class="btn btn--outline nav__mobile-btn" data-open-modal="modal-order">Обсудить проект</button>
+      </nav>
+
+      <div class="header__spacer" aria-hidden="true"></div>
+
+      <!-- Кнопка бургер-меню для мобильных экранов -->
+      <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Контент страницы Услуги -->
+  <main class="main page-main">
+    <section class="services">
+      <div class="container">
+        <h1 class="page-title">Услуги и форматы работы</h1>
+
+        <div class="services__grid">
+          <!-- Карточка 1: Дизайн -->
+          <article class="service-card">
+            <span class="service-card__tag">01 / ДИЗАЙН</span>
+            <h2 class="service-card__title">Дизайн макета в Figma</h2>
+            <p class="service-card__desc">
+              Продуманный UX-сценарий, сетка под вёрстку, адаптив для смартфонов и кликабельный прототип.
+            </p>
+            <div class="service-card__bottom">
+              <div class="service-card__price">от 5 дней • от 15 000 ₽</div>
+              <button class="btn btn--soft btn--full" data-open-modal="modal-order" data-service="design">
+                Обсудить проект
+              </button>
+            </div>
+          </article>
+
+          <!-- Карточка 2: Вёрстка -->
+          <article class="service-card">
+            <span class="service-card__tag">02 / РАЗРАБОТКА</span>
+            <h2 class="service-card__title">Адаптивная вёрстка сайта</h2>
+            <p class="service-card__desc">
+              Чистый семантический код (HTML, CSS, JS) по вашему макету с плавными анимациями и быстрой загрузкой.
+            </p>
+            <div class="service-card__bottom">
+              <div class="service-card__price">от 4 дней • от 12 000 ₽</div>
+              <button class="btn btn--soft btn--full" data-open-modal="modal-order" data-service="code">
+                Обсудить проект
+              </button>
+            </div>
+          </article>
+
+          <!-- Карточка 3: Под ключ -->
+          <article class="service-card">
+            <span class="service-card__tag">03 / ПОД КЛЮЧ</span>
+            <h2 class="service-card__title">Сайт от идеи до запуска</h2>
+            <p class="service-card__desc">
+              Полный цикл: прототип, дизайн в Figma, адаптивная вёрстка, перенос на ваш домен и базовая настройка.
+            </p>
+            <div class="service-card__bottom">
+              <div class="service-card__price">от 10 дней • от 25 000 ₽</div>
+              <button class="btn btn--primary btn--full" data-open-modal="modal-order" data-service="turnkey">
+                Обсудить проект
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="https://github.com/VictoriaPulman" target="_blank" rel="noopener" class="footer__copy">
+        Pulman Victoria © 2026
+      </a>
+    </div>
+  </footer>
+
+  <!-- Всплывающее окно: Обсудить проект -->
+  <div class="modal-overlay" id="modal-order">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Закрыть">&times;</button>
+      <h2 class="modal__title">Обсудить проект</h2>
+      <p class="modal__subtitle">Оставьте контакты и расскажите о задаче — я свяжусь с вами для уточнения деталей.</p>
+
+      <form class="form" id="orderForm">
+        <select class="input" name="service" id="orderServiceSelect">
+          <option value="">Другое</option>
+          <option value="design">Дизайн макета в Figma</option>
+          <option value="code">Адаптивная вёрстка сайта</option>
+          <option value="turnkey">Сайт под ключ</option>
+        </select>
+        <input type="text" class="input" name="name" placeholder="Ваше имя" required>
+        <input type="text" class="input" name="email" autocomplete="email" placeholder="Почта или Telegram" required>
+        <input type="tel" class="input" name="phone" placeholder="Телефон (необязательно)">
+        <textarea class="input textarea" name="comment" placeholder="Расскажите о задаче (необязательно)"></textarea>
+        <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

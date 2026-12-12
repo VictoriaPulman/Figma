@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PULMAN.UI — Дизайн и вёрстка сайтов</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка сайта -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo">PULMAN.UI</a>
+
+      <nav class="nav" id="mainNav">
+        <a href="index.html" class="nav__link nav__link--active">Главная</a>
+        <a href="services.html" class="nav__link">Услуги</a>
+        <a href="contacts.html" class="nav__link">Контакты</a>
+        <a href="reviews.html" class="nav__link">Отзывы</a>
+        <button class="btn btn--outline nav__mobile-btn" data-open-modal="modal-order">Обсудить проект</button>
+      </nav>
+
+      <button class="btn btn--outline header__desktop-btn" data-open-modal="modal-order">Обсудить проект</button>
+
+      <!-- Кнопка бургер-меню для мобильных экранов -->
+      <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Главный экран -->
+  <main class="main">
+    <section class="hero">
+      <div class="container hero__grid">
+
+        <!-- Левая колонка: окно демонстрации -->
+        <div class="demo-window">
+          <div class="window-bar">
+            <div class="window-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+
+            <div class="view-switcher">
+              <button class="tab-btn tab-btn--active" data-tab="figma">Прототип Figma</button>
+              <button class="tab-btn" data-tab="desktop">Десктоп</button>
+              <button class="tab-btn" data-tab="mobile">Мобильная</button>
+            </div>
+          </div>
+
+          <div class="window-body">
+            <!-- Картинка для вкладок "Прототип Figma" и "Десктоп" -->
+            <img src="images/preview-figma.png" alt="Прототип проекта в Figma" class="demo-img" id="demoImage">
+
+            <!-- Интерактивный экран для вкладки "Мобильная" -->
+            <div class="mobile-preview" id="mobilePreview" hidden>
+              <div class="phone-frame" id="phoneFrame">
+                <!-- Нижний слой: закрытый экран телефона -->
+                <img src="images/preview-mobile.png" alt="Мобильная версия Berry & Waffle" class="phone-screen">
+
+                <!-- Верхний слой: раскрывающееся меню с анимацией из угла бургера -->
+                <img src="images/preview-mobile-menu.png" alt="Меню Berry & Waffle" class="phone-menu-overlay" id="phoneMenuOverlay">
+
+                <!-- Кликабельная зона бургера / крестика с пульсирующим маячком -->
+                <button class="phone-burger-hotspot" id="phoneBurgerBtn" aria-label="Открыть или закрыть мобильное меню">
+                  <span class="pulse-beacon" aria-hidden="true"></span>
+                  <span class="pulse-tooltip">Нажми</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Правая колонка: заголовок и описание -->
+        <div class="hero-content">
+          <h1 class="hero-title">Дизайн и вёрстка сайтов, которые работают</h1>
+          <p class="hero-subtitle">
+            Проектируем удобный интерфейс в Figma и переносим его в чистый адаптивный код. 
+            Попробуйте переключить режим в окне слева, чтобы увидеть адаптив в действии.
+          </p>
+          <button class="btn btn--primary" data-open-modal="modal-calc">Рассчитать стоимость</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="https://github.com/VictoriaPulman" target="_blank" rel="noopener" class="footer__copy">
+        Pulman Victoria © 2026
+      </a>
+    </div>
+  </footer>
+
+  <!-- Всплывающее окно 1: Обсудить проект -->
+  <div class="modal-overlay" id="modal-order">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Закрыть">&times;</button>
+      <h2 class="modal__title">Обсудить проект</h2>
+      <p class="modal__subtitle">Оставьте контакты и расскажите о задаче — я свяжусь с вами для уточнения деталей.</p>
+
+      <form class="form" id="orderForm">
+        <select class="input" name="service">
+          <option value="">Другое</option>
+          <option value="design">Дизайн макета в Figma</option>
+          <option value="code">Адаптивная вёрстка сайта</option>
+          <option value="turnkey">Сайт под ключ</option>
+        </select>
+        <input type="text" class="input" name="name" autocomplete="name" placeholder="Ваше имя" required>
+        <input type="text" class="input" name="email" autocomplete="email" placeholder="Почта или Telegram" required>
+        <input type="tel" class="input" name="phone" placeholder="Телефон (необязательно)">
+        <textarea class="input textarea" name="comment" placeholder="Расскажите о задаче (необязательно)"></textarea>
+        <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Всплывающее окно 2: Калькулятор стоимости -->
+  <div class="modal-overlay" id="modal-calc">
+    <div class="modal">
+      <button class="modal__close" data-close-modal aria-label="Закрыть">&times;</button>
+      <h2 class="modal__title">Рассчитать стоимость</h2>
+      <p class="modal__subtitle">Выберите нужные опции, чтобы узнать примерную стоимость и срок.</p>
+
+      <form class="form" id="calcForm">
+        <select class="input" id="calcFormat">
+          <option value="15000" data-days="5">Дизайн макета в Figma</option>
+          <option value="12000" data-days="4">Адаптивная вёрстка сайта</option>
+          <option value="25000" data-days="10" selected>Сайт от идеи до запуска (Под ключ)</option>
+        </select>
+
+        <div class="calc-group">
+          <span class="calc-label">Объём сайта:</span>
+          <label class="radio-row">
+            <input type="radio" name="volume" value="0" data-days="0" checked>
+            <span>Лендинг (1 страница)</span>
+          </label>
+          <label class="radio-row">
+            <input type="radio" name="volume" value="8000" data-days="3">
+            <span>До 5 страниц (Сайт-визитка)</span>
+          </label>
+          <label class="radio-row">
+            <input type="radio" name="volume" value="18000" data-days="6">
+            <span>Магазин / Сложный (от 6 страниц)</span>
+          </label>
+        </div>
+
+        <div class="calc-group">
+          <span class="calc-label">Дополнительные опции:</span>
+          <label class="check-row">
+            <input type="checkbox" class="calc-extra" value="3000" data-days="1" checked>
+            <span>Адаптив под мобильные экраны</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="calc-extra" value="5000" data-days="2">
+            <span>Сложные анимации и интерактив</span>
+          </label>
+          <label class="check-row">
+            <input type="checkbox" class="calc-extra" value="2000" data-days="1">
+            <span>Помощь с доменом и запуском</span>
+          </label>
+        </div>
+
+        <div class="calc-total">
+          <span class="calc-days" id="calcDays">Примерный срок: 7–10 дней</span>
+          <span class="calc-price" id="calcPrice">Итого: 28 000 ₽</span>
+        </div>
+
+        <input type="text" class="input" name="email" autocomplete="email" placeholder="Почта или Telegram для отправки сметы" required>
+        <button type="submit" class="btn btn--primary btn--full">Отправить расчёт</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
