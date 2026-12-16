@@ -1205,3 +1205,79 @@ select.input {
     font-size: 14px;
   }
 }
+
+/* =========================================================
+   Согласие в формах и модальное окно документов (PULMAN.UI)
+   ========================================================= */
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #52525B;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.consent-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: #2563EB;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.legal-link {
+  display: inline;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: #2563EB;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.legal-link:hover {
+  color: #1D4ED8;
+}
+
+.modal--legal {
+  max-width: 640px;
+  max-height: 84vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.legal-scroll {
+  overflow-y: auto;
+  padding-right: 6px;
+  margin-top: 8px;
+}
+
+.legal-scroll h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #141416;
+  margin: 18px 0 6px;
+}
+
+.legal-scroll p,
+.legal-scroll li {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #52525B;
+  margin-bottom: 8px;
+}
+
+.legal-scroll ul {
+  padding-left: 18px;
+  margin-bottom: 10px;
+}
+
+.legal-scroll a {
+  color: #2563EB;
+}

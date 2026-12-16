@@ -241,4 +241,68 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // 5. Модальное окно: Политика конфиденциальности и Согласие на ПД
+  const uiLegalTexts = {
+    privacy: {
+      title: 'Политика конфиденциальности',
+      subtitle: 'Оператор персональных данных: Пульман Виктория (г. Санкт-Петербург) • pulmanvictoria@gmail.com',
+      body: `
+        <h3>1. Общие положения</h3>
+        <p>Настоящая Политика регулирует обработку и защиту персональных данных пользователей сайта <strong>PULMAN.UI</strong> в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+        <h3>2. Какие данные собираются</h3>
+        <p>Оператор обрабатывает только те персональные данные, которые пользователь добровольно указывает в формах «Обсудить проект» и «Рассчитать стоимость»: имя, адрес электронной почты, номер телефона или контакт в мессенджере, а также параметры и описание задачи.</p>
+        <h3>3. Цели обработки</h3>
+        <ul>
+          <li>Расчёт стоимости и сроков разработки, подготовка предложения и обратная связь по заявке.</li>
+        </ul>
+        <h3>4. Хранение и отзыв согласия</h3>
+        <p>Данные из форм передаются Оператору (включая учёт обращений в защищённой таблице Google) и не передаются третьим лицам в рекламных целях. Вы можете запросить удаление данных или отозвать согласие, написав на <a href="mailto:pulmanvictoria@gmail.com">pulmanvictoria@gmail.com</a>.</p>
+      `
+    },
+    consent: {
+      title: 'Согласие на обработку персональных данных',
+      subtitle: 'В соответствии с Федеральным законом № 152-ФЗ',
+      body: `
+        <p>Отправляя заявку через форму на сайте <strong>PULMAN.UI</strong>, я свободно, своей волей и в своём интересе даю согласие <strong>Пульман Виктории</strong> (г. Санкт-Петербург, email: pulmanvictoria@gmail.com) на обработку моих персональных данных: имени, адреса электронной почты, номера телефона / аккаунта в мессенджере и сведений о проекте.</p>
+        <h3>Условия обработки</h3>
+        <p>Обработка осуществляется в целях связи со мной, расчёта стоимости услуг и обсуждения проекта и включает сбор, запись, систематизацию, хранение, уточнение, использование и удаление данных с использованием средств автоматизации (включая инфраструктуру Google для учёта заявок).</p>
+        <p>Согласие действует до достижения целей обработки и может быть отозвано в любой момент по письму на <a href="mailto:pulmanvictoria@gmail.com">pulmanvictoria@gmail.com</a>.</p>
+      `
+    }
+  };
+
+  const legalModalOverlay = document.createElement('div');
+  legalModalOverlay.className = 'modal-overlay';
+  legalModalOverlay.id = 'modal-legal';
+  legalModalOverlay.innerHTML = `
+    <div class="modal modal--legal">
+      <button type="button" class="modal__close" aria-label="Закрыть">&times;</button>
+      <h2 class="modal__title" id="uiLegalTitle"></h2>
+      <p class="modal__subtitle" id="uiLegalSubtitle"></p>
+      <div class="legal-scroll" id="uiLegalBody"></div>
+    </div>
+  `;
+  document.body.appendChild(legalModalOverlay);
+
+  legalModalOverlay.querySelector('.modal__close').addEventListener('click', () => {
+    legalModalOverlay.classList.remove('is-open');
+  });
+  legalModalOverlay.addEventListener('click', (e) => {
+    if (e.target === legalModalOverlay) legalModalOverlay.classList.remove('is-open');
+  });
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-legal]');
+    if (!trigger) return;
+    e.preventDefault();
+    const doc = uiLegalTexts[trigger.getAttribute('data-legal')];
+    if (!doc) return;
+    document.getElementById('uiLegalTitle').textContent = doc.title;
+    document.getElementById('uiLegalSubtitle').textContent = doc.subtitle;
+    document.getElementById('uiLegalBody').innerHTML = doc.body;
+    legalModalOverlay.classList.add('is-open');
+  });
+
+  
 })
+

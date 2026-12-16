@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- Шапка сайта -->
@@ -67,10 +69,12 @@
                 <img src="images/preview-mobile.png" alt="Мобильная версия Berry & Waffle" class="phone-screen">
 
                 <!-- Верхний слой: раскрывающееся меню с анимацией из угла бургера -->
-                <img src="images/preview-mobile-menu.png" alt="Меню Berry & Waffle" class="phone-menu-overlay" id="phoneMenuOverlay">
+                <img src="images/preview-mobile-menu.png" alt="Меню Berry & Waffle" class="phone-menu-overlay"
+                  id="phoneMenuOverlay">
 
                 <!-- Кликабельная зона бургера / крестика с пульсирующим маячком -->
-                <button class="phone-burger-hotspot" id="phoneBurgerBtn" aria-label="Открыть или закрыть мобильное меню">
+                <button class="phone-burger-hotspot" id="phoneBurgerBtn"
+                  aria-label="Открыть или закрыть мобильное меню">
                   <span class="pulse-beacon" aria-hidden="true"></span>
                   <span class="pulse-tooltip">Нажми</span>
                 </button>
@@ -85,7 +89,7 @@
         <div class="hero-content">
           <h1 class="hero-title">Дизайн и вёрстка сайтов, которые работают</h1>
           <p class="hero-subtitle">
-            Проектируем удобный интерфейс в Figma и переносим его в чистый адаптивный код. 
+            Проектируем удобный интерфейс в Figma и переносим его в чистый адаптивный код.
             Попробуйте переключить режим в окне слева, чтобы увидеть адаптив в действии.
           </p>
           <button class="btn btn--primary" data-open-modal="modal-calc">Рассчитать стоимость</button>
@@ -122,6 +126,16 @@
         <input type="text" class="input" name="email" autocomplete="email" placeholder="Почта или Telegram" required>
         <input type="tel" class="input" name="phone" placeholder="Телефон (необязательно)">
         <textarea class="input textarea" name="comment" placeholder="Расскажите о задаче (необязательно)"></textarea>
+        <label class="consent-check">
+          <input type="checkbox" required />
+          <span>
+            Я даю <button type="button" class="legal-link" data-legal="consent">согласие на обработку персональных
+              данных</button>
+            и принимаю <button type="button" class="legal-link" data-legal="privacy">политику
+              конфиденциальности</button>
+          </span>
+        </label>
+
         <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
       </form>
     </div>
@@ -178,7 +192,18 @@
           <span class="calc-price" id="calcPrice">Итого: 28 000 ₽</span>
         </div>
 
-        <input type="text" class="input" name="email" autocomplete="email" placeholder="Почта или Telegram для отправки сметы" required>
+        <input type="text" class="input" name="email" autocomplete="email"
+          placeholder="Почта или Telegram для отправки сметы" required>
+        <label class="consent-check">
+          <input type="checkbox" required />
+          <span>
+            Я даю <button type="button" class="legal-link" data-legal="consent">согласие на обработку персональных
+              данных</button>
+            и принимаю <button type="button" class="legal-link" data-legal="privacy">политику
+              конфиденциальности</button>
+          </span>
+        </label>
+
         <button type="submit" class="btn btn--primary btn--full">Отправить расчёт</button>
       </form>
     </div>
@@ -186,4 +211,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>

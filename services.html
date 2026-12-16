@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- Шапка сайта (без кнопки "Обсудить проект" справа, так как кнопки есть в карточках) -->
@@ -118,6 +120,16 @@
         <input type="text" class="input" name="email" autocomplete="email" placeholder="Почта или Telegram" required>
         <input type="tel" class="input" name="phone" placeholder="Телефон (необязательно)">
         <textarea class="input textarea" name="comment" placeholder="Расскажите о задаче (необязательно)"></textarea>
+        <label class="consent-check">
+          <input type="checkbox" required />
+          <span>
+            Я даю <button type="button" class="legal-link" data-legal="consent">согласие на обработку персональных
+              данных</button>
+            и принимаю <button type="button" class="legal-link" data-legal="privacy">политику
+              конфиденциальности</button>
+          </span>
+        </label>
+
         <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
       </form>
     </div>
@@ -125,4 +137,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>

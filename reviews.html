@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- Шапка сайта -->
@@ -46,7 +48,8 @@
           <article class="review-card">
             <span class="review-card__tag">Лендинг под ключ</span>
             <p class="review-card__text">
-              «Виктория быстро поняла задачу, предложила чистую структуру в Figma и сама сверстала сайт без единого косяка на мобильных экранах. Всё чётко в срок.»
+              «Виктория быстро поняла задачу, предложила чистую структуру в Figma и сама сверстала сайт без единого
+              косяка на мобильных экранах. Всё чётко в срок.»
             </p>
             <div class="review-card__author">
               <span class="review-card__name">Алексей Смирнов</span>
@@ -58,7 +61,8 @@
           <article class="review-card">
             <span class="review-card__tag">Дизайн макета в Figma</span>
             <p class="review-card__text">
-              «Очень порадовало внимание к деталям: все отступы ровные, шрифты подобраны со вкусом, а интерактивный прототип помог сразу увидеть, как сайт будет работать на телефоне.»
+              «Очень порадовало внимание к деталям: все отступы ровные, шрифты подобраны со вкусом, а интерактивный
+              прототип помог сразу увидеть, как сайт будет работать на телефоне.»
             </p>
             <div class="review-card__author">
               <span class="review-card__name">Марина Ковалёва</span>
@@ -70,7 +74,8 @@
           <article class="review-card">
             <span class="review-card__tag">Адаптивная вёрстка</span>
             <p class="review-card__text">
-              «Нужно было срочно перенести готовый дизайн в чистый код с плавным бургер-меню. Виктория справилась быстрее дедлайна, код аккуратный и понятный.»
+              «Нужно было срочно перенести готовый дизайн в чистый код с плавным бургер-меню. Виктория справилась
+              быстрее дедлайна, код аккуратный и понятный.»
             </p>
             <div class="review-card__author">
               <span class="review-card__name">Дмитрий Волков</span>
@@ -109,6 +114,16 @@
         <input type="text" class="input" name="email" autocomplete="email" placeholder="Почта или Telegram" required>
         <input type="tel" class="input" name="phone" placeholder="Телефон (необязательно)">
         <textarea class="input textarea" name="comment" placeholder="Расскажите о задаче (необязательно)"></textarea>
+        <label class="consent-check">
+          <input type="checkbox" required />
+          <span>
+            Я даю <button type="button" class="legal-link" data-legal="consent">согласие на обработку персональных
+              данных</button>
+            и принимаю <button type="button" class="legal-link" data-legal="privacy">политику
+              конфиденциальности</button>
+          </span>
+        </label>
+
         <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
       </form>
     </div>
@@ -116,4 +131,5 @@
 
   <script src="script.js"></script>
 </body>
+
 </html>
